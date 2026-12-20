@@ -23,6 +23,7 @@
     "check": "npm run typecheck && npm run lint && npm run dupes && npm run test",
     "check:dist": "node scripts/check-dist.ts",
     "verify": "npm run check && npm run build && npm run check:dist",
+    "rsync:site": "rsync -avz -e ssh --delete --exclude=og-image.html dist/ extras/ startupwise@s19.mydevil.net:/usr/home/startupwise/domains/single.spaceout.pl/public_html/",
     "prepare": "simple-git-hooks || true",
     "dupes": "jscpd"
   },

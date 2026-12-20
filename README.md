@@ -10,6 +10,8 @@ To publish, run `npm run verify` and upload these to the web root of `single.spa
 - `extras/og-image.png`: the 1200×630 link-preview image (`og:image`). A page can't inline it: crawlers fetch it from its own URL. Its source is `extras/og-image.html`, with render steps at the top.
 - `extras/robots.txt` and `extras/sitemap.xml`: crawler hints. Update `<lastmod>` in the sitemap when the content changes.
 
+`npm run rsync:site` uploads all four over SSH to `domains/single.spaceout.pl/public_html/` on the mydevil.net host. It deletes anything else in that folder and skips `extras/og-image.html` (the image's source). It uploads whatever is in `dist/` now, so run `npm run verify` first.
+
 ## Under the hood
 
 Working on this repo, as an agent or a human? Read [AGENTS.md](AGENTS.md) first: its workflow is mandatory.
