@@ -59,6 +59,14 @@
             "softwareRequirements": "Node.js 24",
             "license": "https://opensource.org/licenses/MIT",
             "isAccessibleForFree": true,
+            "featureList": [
+              "One self-contained HTML file with zero network requests",
+              "Source kept in small, tested files",
+              "Safe import of Excel, CSV and JSON data: only the columns a report shows",
+              "Critical CSS, inlined images and size targets",
+              "Agent rules: test-driven development, 80% coverage per file, no duplication, review before every commit",
+              "Templates for vanilla TypeScript, Svelte, Vue and React"
+            ],
             "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
             "author": { "@id": "https://spaceout.pl/#organization" },
             "sameAs": [
@@ -224,6 +232,36 @@
             </div>
           </li>
         </ol>
+        <div class="mt-16 rounded-2xl border border-indigo-200 bg-indigo-50 p-6 sm:p-8 dark:border-indigo-900 dark:bg-indigo-950/40">
+          <h3 class="text-xl">Your spreadsheet, minus what nobody should see</h3>
+          <p class="mt-3 max-w-3xl">
+            Anyone can open an HTML file with “view source” and read everything inside it, even data the page never
+            shows: hidden columns, other sheets, the rows behind a chart. So Single puts in only what the report shows.
+          </p>
+          <ul class="mt-6 grid gap-6 md:grid-cols-3">
+            <li>
+              <h4 class="font-semibold">Only the columns you name</h4>
+              <p class="mt-1 muted">
+                Drop an Excel, CSV or JSON file in, list the columns the report needs, and run
+                <code>npm run data</code>. Everything else stays out, and the import lists every column it left out.
+              </p>
+            </li>
+            <li>
+              <h4 class="font-semibold">Every cell checked</h4>
+              <p class="mt-1 muted">
+                Numbers, percentages, dates and statuses are read strictly. A bad or ambiguous cell stops the import
+                with its row and column, instead of a silent guess.
+              </p>
+            </li>
+            <li>
+              <h4 class="font-semibold">The source stays private</h4>
+              <p class="mt-1 muted">
+                Your original files are kept out of git, and totals can be summed up before anything reaches the
+                page, so personal details never have to.
+              </p>
+            </li>
+          </ul>
+        </div>
         <h3 class="mt-16">Fast and complete by default</h3>
         <dl class="mt-6 grid gap-6 sm:grid-cols-2">
           <div class="card">
@@ -235,8 +273,10 @@
             <dd class="mt-1 muted">Attached images are compressed and embedded, so nothing goes missing in transit.</dd>
           </div>
           <div class="card">
-            <dt class="font-semibold">Only the CSS you use</dt>
-            <dd class="mt-1 muted">Unused styles are dropped at build time, so the file carries no dead weight.</dd>
+            <dt class="font-semibold">Nothing unused ships</dt>
+            <dd class="mt-1 muted">
+              Unused styles, code, data columns and images are dropped, so the file carries no dead weight.
+            </dd>
           </div>
           <div class="card">
             <dt class="font-semibold">Size targets, never a cap</dt>
@@ -286,6 +326,14 @@
               </p>
             </li>
           </ul>
+          <div class="mt-10 rounded-2xl border border-indigo-400/40 bg-indigo-500/10 p-6">
+            <h3>Only the data the report shows</h3>
+            <p class="mt-1">
+              Personal data stays out unless the report is about it, and figures are summed up where they can be.
+              Before delivering, the agent searches the finished file for anything that must not be shared, and tells
+              you what data the file contains.
+            </p>
+          </div>
         </div>
       </section>
 

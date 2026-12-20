@@ -76,6 +76,7 @@ describe('structured data', () => {
       applicationCategory: 'DeveloperApplication',
       license: 'https://opensource.org/licenses/MIT',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      featureList: expect.arrayContaining([expect.stringMatching(/Excel, CSV and JSON/)]),
       sameAs: [
         'https://github.com/MassivDash/single',
         'https://www.npmjs.com/package/create-single',
@@ -159,6 +160,18 @@ describe('content', () => {
       .map((a) => a.getAttribute('href') ?? '')
       .filter((href) => !href.startsWith('#'));
     expect(external.filter((href) => !href.startsWith('https://'))).toEqual([]);
+  });
+
+  it('explains that only the data a report shows goes into the file', () => {
+    const how = text(doc.getElementById('how'));
+    expect(how).toContain('Your spreadsheet, minus what nobody should see');
+    expect(how).toContain('npm run data');
+    expect(how).toMatch(/view source/i);
+    expect(how).toMatch(/Excel, CSV (and|or) JSON/);
+  });
+
+  it('includes the data rule among the agent rules', () => {
+    expect(text(doc.getElementById('rules'))).toContain('Only the data the report shows');
   });
 
   it('describes size budgets as targets that warn, never as a limit that fails the build', () => {
