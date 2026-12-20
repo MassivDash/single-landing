@@ -4,7 +4,11 @@ The public landing page for [Single](https://github.com/MassivDash/single), live
 
 **Audience:** people who ask AI agents for reports and documents (project managers, directors, analysts) and the developers who support them. The page explains why one big HTML file is a costly way to work, how Single keeps the source in small tested files and still ships one self-contained HTML file, and how to start a project with `npm create single@latest`. It is built with Single itself: `dist/index.html` is the whole site.
 
-To publish, run `npm run verify` and upload `dist/index.html` to the web root of `single.spaceout.pl`.
+To publish, run `npm run verify` and upload these to the web root of `single.spaceout.pl`:
+
+- `dist/index.html`: the page.
+- `extras/og-image.png`: the 1200×630 link-preview image (`og:image`). A page can't inline it: crawlers fetch it from its own URL. Its source is `extras/og-image.html`, with render steps at the top.
+- `extras/robots.txt` and `extras/sitemap.xml`: crawler hints. Update `<lastmod>` in the sitemap when the content changes.
 
 ## Under the hood
 

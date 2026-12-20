@@ -39,8 +39,18 @@ describe('head metadata', () => {
     expect(content('meta[property="og:locale"]')).toBe('en_US');
     expect(content('meta[property="og:title"]')).not.toBe('');
     expect(content('meta[property="og:description"]')).not.toBe('');
-    expect(content('meta[name="twitter:card"]')).toBe('summary');
     expect(content('meta[name="twitter:title"]')).toBe(content('meta[property="og:title"]'));
+  });
+
+  it('points link previews at the large image hosted next to the page', () => {
+    const image = `${SITE}og-image.png`;
+    expect(content('meta[property="og:image"]')).toBe(image);
+    expect(content('meta[property="og:image:type"]')).toBe('image/png');
+    expect(content('meta[property="og:image:width"]')).toBe('1200');
+    expect(content('meta[property="og:image:height"]')).toBe('630');
+    expect(content('meta[property="og:image:alt"]')).not.toBe('');
+    expect(content('meta[name="twitter:card"]')).toBe('summary_large_image');
+    expect(content('meta[name="twitter:image"]')).toBe(image);
   });
 });
 
