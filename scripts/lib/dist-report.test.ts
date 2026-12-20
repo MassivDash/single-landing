@@ -20,6 +20,7 @@ describe('analyze', () => {
       budget,
     );
     expect(r.errors).toEqual([]);
+    expect(r.warnings).toEqual([]);
     expect(r.criticalCssBytes).toBe(12);
   });
 
@@ -100,12 +101,32 @@ describe('analyze', () => {
     ]);
   });
 
-  it('enforces the budget', () => {
+  it('warns, without failing, when the code is over budget', () => {
     const r = analyze(page(`<style>${'a'.repeat(100)}</style>`), {
       ...budget,
       criticalCssBytes: 10,
     });
-    expect(r.errors).toContain('critical CSS 100 B > budget 10 B');
+    expect(r.errors).toEqual([]);
+    expect(r.warnings).toEqual(['critical CSS 100 B > budget 10 B']);
+  });
+
+  it('measures the whole file, images included', () => {
+    const a = img('YWFh', 300);
+    const html = page('<style>a{}</style>', `<img alt="" src="${a}">`);
+    expect(analyze(html, budget).fileBytes).toBe(Buffer.byteLength(html));
+  });
+
+  it('warns when the file is too big for many email systems (20 MB)', () => {
+    const huge = img('YWFh', 21 * 1024 * 1024);
+    const r = analyze(page('<style>a{}</style>', `<img alt="" src="${huge}">`), {
+      ...budget,
+      imageBytes: Number.POSITIVE_INFINITY,
+      maxImageBytes: Number.POSITIVE_INFINITY,
+    });
+    expect(r.errors).toEqual([]);
+    expect(r.warnings).toEqual([
+      'The file is 21.0 MB: many email systems reject attachments over 20 MB. Share it through Teams, OneDrive or SharePoint instead.',
+    ]);
   });
 });
 
@@ -127,7 +148,27 @@ describe('formatReport', () => {
 
   it('reports success', () => {
     expect(formatReport(report, budget)).toContain(
-      '✔ dist/index.html is a single self-contained file',
+      '✔ dist/index.html is a single self-contained file within budget',
+    );
+  });
+
+  it('lists warnings but still reports success when only budgets are exceeded', () => {
+    const text = formatReport({ ...report, warnings: ['big', 'bigger'] }, budget);
+    expect(text).toContain(
+      '⚠ warnings (the file still works; make it smaller if you can):\n  - big\n  - bigger',
+    );
+    expect(text).toContain('✔ dist/index.html is a single self-contained file');
+    expect(text).not.toContain('within budget');
+  });
+
+  it('shows warnings above the failure when there are both', () => {
+    const text = formatReport({ ...report, errors: ['broken'], warnings: ['big'] }, budget);
+    expect(text).toContain('  - big\n\n✖ dist check failed:\n  - broken');
+  });
+
+  it('shows the whole file size', () => {
+    expect(formatReport({ ...report, fileBytes: 3 * 1024 * 1024 }, budget)).toContain(
+      'file            3.00 MB  (what you share)',
     );
   });
 
@@ -165,23 +206,25 @@ describe('images', () => {
     expect(withImage.errors).toEqual([]);
   });
 
-  it('enforces the per-image and total image budgets', () => {
+  it('warns about the per-image and total image budgets', () => {
     const a = img('YWFh', 500);
     const b = img('YmJi', 600);
     const r = analyze(page(css, `<img alt="" src="${a}"><img alt="" src="${b}">`), budget);
-    expect(r.errors).toEqual([
+    expect(r.errors).toEqual([]);
+    expect(r.warnings).toEqual([
       `largest image ${b.length} B > budget 400 B (compress it: WebP/AVIF, smaller dimensions)`,
       `images ${a.length + b.length} B > budget 1000 B`,
     ]);
   });
 
-  it('fails when the same image is inlined more than once', () => {
+  it('warns when the same image is inlined more than once', () => {
     const a = img('YWFh', 50);
     const r = analyze(
       page(`<style>.x{background:url(${a})}</style>`, `<style>.x{background:url(${a})}</style>`),
       budget,
     );
-    expect(r.errors).toEqual([
+    expect(r.errors).toEqual([]);
+    expect(r.warnings).toEqual([
       `Image inlined 2 times (${a.length} B each): embed it once with <img>, not as a CSS background`,
     ]);
   });

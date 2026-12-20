@@ -1,8 +1,11 @@
 /**
  * Pure analysis behind the dist gate (scripts/check-dist.ts).
- * 14 kB gzip is the default budget because that fits in the first TCP round trip (initcwnd = 10 packets).
- * That budget is for code (HTML, CSS, JS): inlined images are measured against their own budgets,
- * otherwise a single photo would make the code budget meaningless.
+ * Errors are things that break the one file when it's shared (it loads something external, or isn't
+ * one file): they fail the gate. Budgets are targets, not limits: Single files are shared by email and
+ * Teams rather than served, so a big report is allowed and only gets warnings.
+ * 14 kB gzip is the default code target because that fits in the first TCP round trip (initcwnd = 10
+ * packets). Inlined images are measured against their own targets, otherwise one photo would make the
+ * code target meaningless.
  */
 import { brotliCompressSync, constants, gzipSync } from 'node:zlib';
 
@@ -26,8 +29,15 @@ export interface Report {
   imageCount: number;
   imageBytes: number;
   largestImageBytes: number;
+  /** The whole file, images included: what people attach and send. */
+  fileBytes: number;
   errors: string[];
+  warnings: string[];
 }
+
+/** Outlook and many company mail servers reject attachments above about 20 MB. */
+const EMAIL_LIMIT_BYTES = 20 * 1024 * 1024;
+const MB = 1024 * 1024;
 
 /** Tags whose `src|href|srcset|data|poster` attribute makes the browser fetch something. */
 const FETCHING_TAG =
@@ -69,6 +79,7 @@ const bodyOf = (re: RegExp, html: string): string[] =>
 
 export function analyze(html: string, budget: Budget): Report {
   const errors: string[] = [];
+  const warnings: string[] = [];
   const headEnd = html.search(/<\/head>|<body/i);
   const head = headEnd === -1 ? html : html.slice(0, headEnd);
   const rest = headEnd === -1 ? '' : html.slice(headEnd);
@@ -97,7 +108,7 @@ export function analyze(html: string, budget: Budget): Report {
   for (const uri of unique) {
     const times = images.filter((i) => i === uri).length;
     if (times > 1) {
-      errors.push(
+      warnings.push(
         `Image inlined ${times} times (${uri.length} B each): embed it once with <img>, not as a CSS background`,
       );
     }
@@ -116,11 +127,13 @@ export function analyze(html: string, budget: Budget): Report {
     imageCount: unique.size,
     imageBytes: images.reduce((sum, uri) => sum + uri.length, 0),
     largestImageBytes: Math.max(0, ...images.map((uri) => uri.length)),
+    fileBytes: Buffer.byteLength(html),
     errors,
+    warnings,
   };
 
   const over = (label: string, actual: number, limit: number, hint = ''): void => {
-    if (actual > limit) errors.push(`${label} ${actual} B > budget ${limit} B${hint}`);
+    if (actual > limit) warnings.push(`${label} ${actual} B > budget ${limit} B${hint}`);
   };
   over('gzip', report.gzipBytes, budget.gzipBytes);
   over('brotli', report.brotliBytes, budget.brotliBytes);
@@ -132,6 +145,12 @@ export function analyze(html: string, budget: Budget): Report {
     ' (compress it: WebP/AVIF, smaller dimensions)',
   );
   over('images', report.imageBytes, budget.imageBytes);
+  if (report.fileBytes > EMAIL_LIMIT_BYTES) {
+    warnings.push(
+      `The file is ${(report.fileBytes / MB).toFixed(1)} MB: many email systems reject attachments over 20 MB. ` +
+        'Share it through Teams, OneDrive or SharePoint instead.',
+    );
+  }
   return report;
 }
 
@@ -143,9 +162,20 @@ export function checkFiles(files: readonly string[]): string[] {
 }
 
 const kb = (n: number): string => `${(n / 1024).toFixed(2).padStart(7)} kB`;
+const mb = (n: number): string => `${(n / MB).toFixed(2).padStart(7)} MB`;
+const list = (items: readonly string[]): string => `  - ${items.join('\n  - ')}`;
+
+function verdict(r: Report): string {
+  const warned = r.warnings.length
+    ? `⚠ warnings (the file still works; make it smaller if you can):\n${list(r.warnings)}\n\n`
+    : '';
+  if (r.errors.length) return `${warned}✖ dist check failed:\n${list(r.errors)}`;
+  return `${warned}✔ dist/index.html is a single self-contained file${r.warnings.length ? '' : ' within budget'}`;
+}
 
 export function formatReport(r: Report, budget: Budget): string {
   const lines = [
+    `file         ${mb(r.fileBytes)}  (what you share)`,
     `code raw     ${kb(r.rawBytes)}`,
     `code gzip    ${kb(r.gzipBytes)}  (budget ${kb(budget.gzipBytes).trim()})`,
     `code brotli  ${kb(r.brotliBytes)}  (budget ${kb(budget.brotliBytes).trim()})`,
@@ -155,9 +185,7 @@ export function formatReport(r: Report, budget: Budget): string {
     `images       ${kb(r.imageBytes)}  (${r.imageCount} inlined, largest ${kb(r.largestImageBytes).trim()}; ` +
       `budget ${kb(budget.imageBytes).trim()} total, ${kb(budget.maxImageBytes).trim()} each)`,
     '',
-    r.errors.length
-      ? `✖ dist check failed:\n  - ${r.errors.join('\n  - ')}`
-      : '✔ dist/index.html is a single self-contained file within budget',
+    verdict(r),
   ];
   return lines.join('\n');
 }

@@ -23,7 +23,7 @@ Working on this repo, as an agent or a human? Read [AGENTS.md](AGENTS.md) first:
 | Lint and format | Biome                                                                  |
 | Unit tests      | Vitest + happy-dom, coverage ≥ 80% per file enforced                   |
 | Duplication     | jscpd (`.jscpd.json`), any clone fails the check                       |
-| Build gate      | `scripts/check-dist.ts`: single file, no external refs, size budgets   |
+| Build gate      | `scripts/check-dist.ts`: single file, no external refs; size warnings  |
 | Git hooks       | simple-git-hooks: pre-commit = `check`, pre-push = `verify`            |
 
 ## Use
@@ -77,7 +77,14 @@ Attach images and they end up inside the one file. Put them in `src/assets/`, th
 
 ## Budgets
 
-In `package.json` → `budget`. Critical CSS (the `<head>` part) may be up to 16 kB uncompressed: Tailwind's fixed base is about 6.5 kB of any styled page. Images have their own budgets: 300 kB per image and 1 MB in total (inlined size), so a photo doesn't eat the code budget. The default gzip budget for the code (HTML, CSS, JS) is 14 kB: a page that size fits in the first TCP round trip (initial congestion window of 10 packets). The gate fails the push when a budget is exceeded, an external resource sneaks in, a classic `<script>` blocks rendering in `<head>`, or `dist/` holds more than one file. Metadata the browser never fetches may hold absolute URLs: `<link rel=canonical>`, `<meta>` tags (Open Graph, Twitter) and JSON-LD (`<script type="application/ld+json">`, a data block, not a script).
+Single files are shared by email and Teams, not served from a website, so size budgets are **targets, not limits**: going over one prints a warning, and the build still passes. A report can be as big as its content needs. The targets keep agents honest about every byte. They're in `package.json` → `budget`:
+
+- **Code:** 14 kB gzipped for the code (HTML, CSS, JS). A page that size fits in the first TCP round trip (initial congestion window of 10 packets), so it opens instantly.
+- **Critical CSS:** 16 kB uncompressed (the `<head>` part); Tailwind's fixed base is about 6.5 kB of any styled page.
+- **Images:** 300 kB per image and 1 MB in total (inlined size), measured separately so a photo doesn't eat the code target.
+- **Email:** above 20 MB the build warns that many email systems reject attachments that big. Share it through Teams, OneDrive or SharePoint instead.
+
+The gate **fails** only when the file wouldn't work on its own: an external resource sneaks in, a classic `<script>` blocks rendering in `<head>`, the critical CSS is missing, or `dist/` holds more than one file. Metadata the browser never fetches may hold absolute URLs: `<link rel=canonical>`, `<meta>` tags (Open Graph, Twitter) and JSON-LD (`<script type="application/ld+json">`, a data block, not a script).
 
 ## Conventions
 

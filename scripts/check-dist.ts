@@ -1,6 +1,6 @@
 /**
  * Build gate (CLI wiring only; logic lives in lib/dist-report.ts).
- * Fails if dist/ is not exactly one self-contained HTML file within the package.json "budget".
+ * Fails if dist/ is not exactly one self-contained HTML file; the package.json "budget" only warns.
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';

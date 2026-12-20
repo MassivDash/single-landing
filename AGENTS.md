@@ -58,12 +58,13 @@ Dependencies point inward: wiring → UI → logic. Never the other way.
 
 Build what the current task needs, nothing for "later".
 
-- No new dependency unless it removes more code than it adds _and_ fits the size budget. A framework (React, Vue…) is a project decision, not something to add as part of a task.
+- No new dependency unless it removes more code than it adds _and_ is worth the bytes it adds to the file. A framework (React, Vue…) is a project decision, not something to add as part of a task.
 - No options, flags, parameters or config that no caller uses today.
 - No abstraction before the third real use (rule of three). Two similar call sites can stay similar.
 - No speculative generality: no plugin systems, base classes, factories or interfaces with one implementation.
 - No dead code, commented-out code or TODO stubs. Delete it; git remembers.
-- The budget is real: 14 kB gzipped for the code (HTML, CSS, JS), plus separate image budgets (`package.json` → `budget`). Every byte must earn its place.
+- **Size: aim small, never block.** Single files are shared by email and Teams, not served from a website, so a report may be as big as its content really needs (tens of MB is fine if it works). The budgets in `package.json` → `budget` are targets: 14 kB gzipped for the code (HTML, CSS, JS), 16 kB of critical CSS, and separate image targets. Going over prints a warning in `npm run verify`; it never fails the build. Every byte must still earn its place: when you see a warning, first try to get back under (compress images, drop unused code or dependencies). If the content really needs the size, keep it, and say why in the commit message and in your summary to the requester. Don't raise the budget numbers just to hide the warnings.
+- **Over 20 MB:** the build warns that many email systems reject attachments that big. Tell the requester, and suggest sharing it through Teams, OneDrive or SharePoint.
 
 ## Rule 4: Coverage ≥ 80%
 
@@ -117,14 +118,13 @@ Users attach images (photos, screenshots, logos, charts) and they must end up in
    - Above the fold, in `index.html`: `<img src="./src/assets/q3-team-photo.webp" alt="…" width="800" height="450">`
    - In code: `import teamPhoto from '../assets/q3-team-photo.webp';` then `h('img', { src: teamPhoto, alt: '…', width: 800, height: 450 })`
 4. **Always add `alt` text** (empty `alt=""` only for pure decoration) and `width`/`height` so nothing jumps while loading.
-5. **Not as a CSS background.** The critical CSS and the full sheet would each carry a copy, and the dist gate fails on any image inlined twice. Not inside `?raw` HTML fragments either: those aren't processed, so the image would never be inlined.
+5. **Not as a CSS background.** The critical CSS and the full sheet would each carry a copy, and the dist gate warns about any image inlined twice. Not inside `?raw` HTML fragments either: those aren't processed, so the image would never be inlined.
 
-The gate (`npm run verify`) reports every inlined image. It fails when one image is over `budget.maxImageBytes` (300 kB inlined) or all images together are over `budget.imageBytes` (1 MB). Compress harder before asking the requester to raise them.
+The gate (`npm run verify`) reports every inlined image. It warns when one image is over `budget.maxImageBytes` (300 kB inlined) or all images together are over `budget.imageBytes` (1 MB). That's allowed when the report needs the images, but compress harder first: a smaller file opens faster and travels better by email.
 
 ## Never
 
-- Bypass hooks (`--no-verify`, `SKIP_SIMPLE_GIT_HOOKS=1`) or weaken a gate (thresholds, budgets, jscpd settings, lint rules) to get a change through.
-  The one exception is the size budget: if real content legitimately needs more, raise it only with the requester's explicit OK, and say why in the commit message.
+- Bypass hooks (`--no-verify`, `SKIP_SIMPLE_GIT_HOOKS=1`) or weaken a gate (thresholds, jscpd settings, lint rules, the single-file checks) to get a change through. Size budgets only warn, so there's no reason to touch them.
 - Disable a lint rule inline without a comment explaining why.
 - Add files to `public/` or load anything from a URL: the output must stay one file.
 - Commit generated output (`dist/`, `.build/`, `coverage/`).
@@ -140,6 +140,6 @@ The template ships a small demo (the Single welcome page). When this becomes a r
 ## Definition of done
 
 - Behaviour is covered by tests that were written first.
-- `npm run verify` passes (types, lint, duplication, coverage ≥ 80%, build, dist gate and budget).
+- `npm run verify` passes (types, lint, duplication, coverage ≥ 80%, build, single-file gate). Any size warnings were reduced where possible, and the rest are explained to the requester.
 - The pre-commit review found no blocking or major issues.
 - `README.md` / `AGENTS.md` are updated if a command, convention or architecture rule changed.
