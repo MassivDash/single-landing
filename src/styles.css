@@ -7,8 +7,3 @@
 @theme {
   --font-sans: ui-sans-serif, system-ui, sans-serif;
 }
-
-/* Repeated static markup in index.html (can't use a TS constant there): one named utility. */
-@utility badge {
-  @apply rounded-full bg-white px-3 py-1 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800;
-}

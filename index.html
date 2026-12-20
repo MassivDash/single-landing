@@ -13,46 +13,8 @@
     />
   </head>
   <body class="min-h-dvh bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
-    <!--
-      Static shell: everything here paints from the critical CSS in <head>, before any JS runs.
-      Put your above-the-fold content here; JS fills #app.
-    -->
-    <main class="mx-auto flex max-w-4xl flex-col items-center gap-12 px-6 py-16 text-center">
-      <header class="flex flex-col items-center gap-5">
-        <svg
-          class="size-24 drop-shadow-xl transition duration-300 hover:-rotate-6 hover:scale-105"
-          viewBox="0 0 96 96"
-          role="img"
-          aria-label="Single logo"
-        >
-          <defs>
-            <linearGradient id="single-g" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#6366f1" />
-              <stop offset="1" stop-color="#d946ef" />
-            </linearGradient>
-          </defs>
-          <path d="M20 6h38l20 20v64H20z" fill="url(#single-g)" />
-          <path d="M58 6v20h20" fill="#fff" fill-opacity=".35" />
-          <path d="M44 40h8v34h-8zM38 46l10-6v8z" fill="#fff" />
-        </svg>
-        <h1 class="text-5xl font-extrabold tracking-tight sm:text-6xl">
-          <span class="bg-linear-to-br from-indigo-500 to-fuchsia-500 bg-clip-text text-transparent">Single</span>
-        </h1>
-        <p class="max-w-xl text-lg text-slate-600 dark:text-slate-400">
-          Keep the source in many small files. Ship one HTML file.
-        </p>
-        <ul class="flex flex-wrap justify-center gap-2 text-sm" aria-label="Stack">
-          <li class="badge">TypeScript</li>
-          <li class="badge">Tailwind CSS</li>
-          <li class="badge">Vitest</li>
-          <li class="badge">Critical CSS</li>
-        </ul>
-      </header>
-      <section id="app" aria-live="polite" class="min-h-64 w-full"></section>
-      <footer class="text-sm text-slate-500">
-        Single by
-        <a class="font-medium text-indigo-600 hover:underline dark:text-indigo-400" href="https://spaceout.pl">spaceout.pl</a>
-      </footer>
+    <main class="mx-auto max-w-4xl px-6 py-16">
+      <h1 class="text-5xl font-extrabold tracking-tight">Single</h1>
     </main>
     <script type="module" src="/src/main.ts"></script>
   </body>
