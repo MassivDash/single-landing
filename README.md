@@ -73,7 +73,7 @@ Attach images and they end up inside the one file. Put them in `src/assets/`, th
 
 ## Budgets
 
-In `package.json` → `budget`. Critical CSS (the `<head>` part) may be up to 16 kB uncompressed: Tailwind's fixed base is about 6.5 kB of any styled page. Images have their own budgets: 300 kB per image and 1 MB in total (inlined size), so a photo doesn't eat the code budget. The default gzip budget for the code (HTML, CSS, JS) is 14 kB: a page that size fits in the first TCP round trip (initial congestion window of 10 packets). The gate fails the push when a budget is exceeded, an external resource sneaks in, a classic `<script>` blocks rendering in `<head>`, or `dist/` holds more than one file.
+In `package.json` → `budget`. Critical CSS (the `<head>` part) may be up to 16 kB uncompressed: Tailwind's fixed base is about 6.5 kB of any styled page. Images have their own budgets: 300 kB per image and 1 MB in total (inlined size), so a photo doesn't eat the code budget. The default gzip budget for the code (HTML, CSS, JS) is 14 kB: a page that size fits in the first TCP round trip (initial congestion window of 10 packets). The gate fails the push when a budget is exceeded, an external resource sneaks in, a classic `<script>` blocks rendering in `<head>`, or `dist/` holds more than one file. Metadata the browser never fetches may hold absolute URLs: `<link rel=canonical>`, `<meta>` tags (Open Graph, Twitter) and JSON-LD (`<script type="application/ld+json">`, a data block, not a script).
 
 ## Conventions
 

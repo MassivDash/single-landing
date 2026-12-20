@@ -28,6 +28,62 @@ describe('analyze', () => {
     expect(r.errors).toContain('External resource: <link href="/x.css">');
   });
 
+  it('allows a canonical link, which only describes the page and is never fetched', () => {
+    const r = analyze(
+      page('<style>a{}</style><link href=https://example.com/ rel=canonical>'),
+      budget,
+    );
+    expect(r.errors).toEqual([]);
+  });
+
+  it('still flags links the browser fetches, even next to a metadata relation', () => {
+    const r = analyze(
+      page(
+        '<style>a{}</style><link rel=icon href=https://example.com/i.png>' +
+          '<link rel="canonical stylesheet" href=https://example.com/x.css>',
+      ),
+      budget,
+    );
+    expect(r.errors).toEqual([
+      'External resource: <link href="https://example.com/i.png">',
+      'External resource: <link href="https://example.com/x.css">',
+    ]);
+  });
+
+  it('allows JSON-LD and other data blocks in <head>: browsers never run them', () => {
+    const r = analyze(
+      page('<style>a{}</style><script type="application/ld+json">{"url":"https://x"}</script>'),
+      budget,
+    );
+    expect(r.errors).toEqual([]);
+  });
+
+  it('flags a classic script in <head> even when a module script is there too', () => {
+    const r = analyze(
+      page(
+        '<style>a{}</style><script type=module>1</script><script type=text/javascript>2</script>',
+      ),
+      budget,
+    );
+    expect(r.errors).toEqual(['Render-blocking classic <script> in <head>']);
+  });
+
+  it('treats legacy JavaScript MIME types as classic scripts', () => {
+    const r = analyze(page('<style>a{}</style><script type=text/jscript>1</script>'), budget);
+    expect(r.errors).toEqual(['Render-blocking classic <script> in <head>']);
+  });
+
+  it('checks every fetching attribute of a tag, not only the first', () => {
+    const r = analyze(
+      page(
+        '<style>a{}</style>',
+        '<img alt="" src="data:x" srcset="https://example.com/2x.png 2x">',
+      ),
+      budget,
+    );
+    expect(r.errors).toEqual(['External resource: <img srcset="https://example.com/2x.png">']);
+  });
+
   it('allows data: URIs and flags external css url()', () => {
     const r = analyze(
       page('<style>a{background:url(data:x)}b{background:url(/i.png)}</style>'),

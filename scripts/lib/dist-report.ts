@@ -29,11 +29,38 @@ export interface Report {
   errors: string[];
 }
 
-/** Attributes that make the browser fetch something. */
-const FETCHING =
-  /<(script|link|img|source|iframe|video|audio|embed|object|track|image)\b[^>]*?\s(src|href|srcset|data|poster)\s*=\s*["']?([^"'\s>]+)/gi;
+/** Tags whose `src|href|srcset|data|poster` attribute makes the browser fetch something. */
+const FETCHING_TAG =
+  /<(script|link|img|source|iframe|video|audio|embed|object|track|image)\b[^>]*>/gi;
+const FETCHING_ATTR = /\s(src|href|srcset|data|poster)\s*=\s*["']?([^"'\s>]+)/gi;
+const attr = (tag: string, name: string): string | undefined =>
+  new RegExp(`\\s${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, 'i')
+    .exec(tag)
+    ?.slice(1)
+    .find((v) => v !== undefined);
 const CSS_URL = /url\(\s*["']?([^"')]+)["']?\s*\)/gi;
 const isInline = (url: string): boolean => url.startsWith('data:') || url.startsWith('#');
+
+/**
+ * <link> relations that only describe the page (for crawlers and share previews): the browser
+ * never fetches their href, so an absolute URL there keeps the file self-contained.
+ */
+const METADATA_RELS = new Set(['canonical']);
+const isMetadataLink = (name: string, tag: string): boolean => {
+  const rels = (attr(tag, 'rel') ?? '').toLowerCase().split(/\s+/).filter(Boolean);
+  return (
+    name.toLowerCase() === 'link' && rels.length > 0 && rels.every((r) => METADATA_RELS.has(r))
+  );
+};
+
+/**
+ * Only classic scripts block rendering. A `type` that is neither empty, "module" nor a JavaScript
+ * MIME type (e.g. application/ld+json) makes a data block, which the browser never runs.
+ */
+const isClassicScript = (tag: string): boolean => {
+  const type = (attr(tag, 'type') ?? '').trim().toLowerCase();
+  return type === '' || /(java|ecma|j|live)script/.test(type);
+};
 
 const IMAGE = /data:image\/[\w.+-]+;base64,[A-Za-z0-9+/=]+/g;
 
@@ -51,14 +78,16 @@ export function analyze(html: string, budget: Budget): Report {
   const deferredCss = bodyOf(styleRe, rest).join('');
   const js = bodyOf(/<script[^>]*>([\s\S]*?)<\/script>/gi, html).join('');
 
-  for (const m of html.matchAll(FETCHING)) {
-    const [, tag, name, url = ''] = m;
-    if (!isInline(url)) errors.push(`External resource: <${tag} ${name}="${url}">`);
+  for (const [tag, name = ''] of html.matchAll(FETCHING_TAG)) {
+    if (isMetadataLink(name, tag)) continue;
+    for (const [, attrName, url = ''] of tag.matchAll(FETCHING_ATTR)) {
+      if (!isInline(url)) errors.push(`External resource: <${name} ${attrName}="${url}">`);
+    }
   }
   for (const url of bodyOf(CSS_URL, criticalCss + deferredCss)) {
     if (!isInline(url)) errors.push(`External CSS url(): ${url}`);
   }
-  if (/<script[^>]*>/i.test(head) && !/<script[^>]*type=["']?module/i.test(head)) {
+  if ([...head.matchAll(/<script\b[^>]*>/gi)].some(([tag]) => isClassicScript(tag))) {
     errors.push('Render-blocking classic <script> in <head>');
   }
   if (!criticalCss) errors.push('No critical CSS found in <head>');
