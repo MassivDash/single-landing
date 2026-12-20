@@ -20,7 +20,7 @@
   li code,
   td code,
   th code {
-    @apply rounded bg-slate-200/70 px-1.5 py-0.5 font-mono text-[0.85em] dark:bg-slate-800;
+    @apply rounded bg-slate-200/70 px-1.5 py-0.5 font-mono text-[0.85em] text-slate-900 dark:bg-slate-800 dark:text-slate-100;
   }
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-indigo-500;
