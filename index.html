@@ -239,10 +239,11 @@
             <dd class="mt-1 muted">Unused styles are dropped at build time, so the file carries no dead weight.</dd>
           </div>
           <div class="card">
-            <dt class="font-semibold">A size budget</dt>
+            <dt class="font-semibold">Size targets, never a cap</dt>
             <dd class="mt-1 muted">
-              The build fails if the code grows past 14 kB gzipped, small enough to arrive in the first network round
-              trip.
+              The code aims for 14 kB gzipped, small enough to arrive in the first network round trip. Going over only
+              warns: a report can be as big as its content needs, and above 20 MB the build reminds you that many email
+              systems reject attachments that big.
             </dd>
           </div>
         </dl>

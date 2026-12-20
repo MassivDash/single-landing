@@ -161,6 +161,13 @@ describe('content', () => {
     expect(external.filter((href) => !href.startsWith('https://'))).toEqual([]);
   });
 
+  it('describes size budgets as targets that warn, never as a limit that fails the build', () => {
+    const page = text(doc.body);
+    expect(page).toContain('Size targets, never a cap');
+    expect(page).toContain('20 MB');
+    expect(page).not.toMatch(/build fails|fails the build/i);
+  });
+
   it('credits spaceout.pl and the MIT license in the footer', () => {
     expect(text(doc.querySelector('body > footer'))).toMatch(/Single by spaceout\.pl.*MIT/);
   });
