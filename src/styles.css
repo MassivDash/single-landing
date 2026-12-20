@@ -7,3 +7,71 @@
 @theme {
   --font-sans: ui-sans-serif, system-ui, sans-serif;
 }
+
+/* Element defaults, so the static markup in index.html stays short. */
+@layer base {
+  h2 {
+    @apply mt-2 text-3xl font-bold tracking-tight text-balance sm:text-4xl;
+  }
+  h3 {
+    @apply text-lg font-semibold;
+  }
+  p code,
+  li code,
+  td code,
+  th code {
+    @apply rounded bg-slate-200/70 px-1.5 py-0.5 font-mono text-[0.85em] dark:bg-slate-800;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-indigo-500;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+/* Repeated static markup in index.html (can't use a TS constant there): one named utility each. */
+@utility wrap {
+  @apply mx-auto w-full max-w-5xl px-6;
+}
+@utility band {
+  @apply py-16 sm:py-24;
+}
+@utility eyebrow {
+  @apply text-sm font-semibold tracking-wider text-indigo-700 uppercase dark:text-indigo-300;
+}
+@utility lede {
+  @apply mt-4 max-w-2xl text-lg text-slate-600 dark:text-slate-300;
+}
+@utility muted {
+  @apply text-slate-600 dark:text-slate-400;
+}
+@utility card {
+  @apply rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900;
+}
+@utility cmd {
+  @apply flex items-center gap-3 rounded-xl bg-slate-900 py-2 pr-2 pl-4 font-mono text-sm text-slate-100 border border-slate-700;
+  & > span {
+    @apply text-slate-400 select-none;
+  }
+  & > code {
+    @apply flex-1 overflow-x-auto py-1.5 whitespace-nowrap;
+  }
+}
+@utility navlink {
+  @apply hover:text-indigo-700 dark:hover:text-indigo-300;
+}
+@utility link {
+  @apply font-medium text-indigo-700 underline-offset-4 hover:underline dark:text-indigo-300;
+}
+/* Plain CSS: Tailwind's gradient utilities would add a dozen custom properties to every page. */
+@utility gradient-text {
+  background: linear-gradient(135deg, #4f46e5, #c026d3);
+  background-clip: text;
+  color: transparent;
+}
+@utility step {
+  @apply grid size-8 shrink-0 place-items-center rounded-full bg-indigo-600 text-sm font-bold text-white;
+}

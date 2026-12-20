@@ -3,19 +3,409 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Single: keep the source in many small files, ship one HTML file." />
+    <title>Single: AI-built reports as one self-contained HTML file</title>
+    <meta
+      name="description"
+      content="Single is an open-source template for AI agents: report sources stay in small, tested files, and one build ships one self-contained HTML file to share."
+    />
+    <link rel="canonical" href="https://single.spaceout.pl/" />
+    <meta name="author" content="spaceout.pl" />
     <meta name="color-scheme" content="light dark" />
-    <title>Single</title>
+    <!-- Link previews. No og:image on purpose: an image would be a second file to host. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://single.spaceout.pl/" />
+    <meta property="og:site_name" content="Single" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Single: keep the source small, ship one HTML file" />
+    <meta
+      property="og:description"
+      content="An open-source template that lets AI agents build reports and documents from small, tested files, then ship them as one HTML file."
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Single: keep the source small, ship one HTML file" />
+    <meta
+      name="twitter:description"
+      content="An open-source template that lets AI agents build reports and documents from small, tested files, then ship them as one HTML file."
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://single.spaceout.pl/#website",
+            "url": "https://single.spaceout.pl/",
+            "name": "Single",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://spaceout.pl/#organization" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://single.spaceout.pl/#software",
+            "name": "Single",
+            "url": "https://single.spaceout.pl/",
+            "description": "A template for AI agents that keeps the source of a report or document in small, tested files and builds one self-contained HTML file.",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Windows, macOS, Linux",
+            "softwareRequirements": "Node.js 24",
+            "license": "https://opensource.org/licenses/MIT",
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "author": { "@id": "https://spaceout.pl/#organization" },
+            "sameAs": [
+              "https://github.com/MassivDash/single",
+              "https://www.npmjs.com/package/create-single"
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://spaceout.pl/#organization",
+            "name": "spaceout.pl",
+            "url": "https://spaceout.pl"
+          }
+        ]
+      }
+    </script>
     <!-- Inline SVG favicon: no network request. -->
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 2h14l8 8v20H6z' fill='%234f39f6'/%3E%3Cpath d='M20 2v8h8' fill='%23a5b4fc'/%3E%3C/svg%3E"
     />
   </head>
-  <body class="min-h-dvh bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
-    <main class="mx-auto max-w-4xl px-6 py-16">
-      <h1 class="text-5xl font-extrabold tracking-tight">Single</h1>
+  <body id="top" class="min-h-dvh bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
+    <a
+      href="#main"
+      class="sr-only rounded-lg bg-white px-4 py-2 font-semibold focus:not-sr-only focus:absolute focus:top-3 focus:left-3 dark:bg-slate-900"
+      >Skip to content</a
+    >
+    <header class="wrap flex items-center justify-between gap-6 py-5">
+      <a href="#top" class="flex items-center gap-2 text-lg font-bold">
+        <svg class="size-8" viewBox="0 0 96 96" aria-hidden="true">
+          <defs>
+            <linearGradient id="logo-g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#6366f1" />
+              <stop offset="1" stop-color="#d946ef" />
+            </linearGradient>
+          </defs>
+          <path d="M20 6h38l20 20v64H20z" fill="url(#logo-g)" />
+          <path d="M58 6v20h20" fill="#fff" fill-opacity=".35" />
+          <path d="M44 40h8v34h-8zM38 46l10-6v8z" fill="#fff" />
+        </svg>
+        Single
+      </a>
+      <nav aria-label="Main">
+        <ul class="flex items-center gap-6 text-sm font-medium">
+          <li class="hidden sm:block"><a class="navlink" href="#why">Why</a></li>
+          <li class="hidden sm:block"><a class="navlink" href="#how">How it works</a></li>
+          <li class="hidden sm:block"><a class="navlink" href="#templates">Templates</a></li>
+          <li class="hidden sm:block"><a class="navlink" href="#skill">Agent skill</a></li>
+          <li><a class="link" href="https://github.com/MassivDash/single">GitHub</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section aria-labelledby="hero-title" class="wrap grid items-center gap-12 pt-10 pb-16 sm:pt-16 lg:grid-cols-[1.2fr_1fr]">
+        <div>
+          <p class="eyebrow">Open-source template · MIT</p>
+          <h1 id="hero-title" class="mt-3 text-4xl font-extrabold tracking-tight text-balance sm:text-6xl">
+            Reports as one HTML file,
+            <span class="gradient-text">built from small, tested parts.</span>
+          </h1>
+          <p class="lede">
+            Ask an AI agent for a report, proposal or dashboard and you still get one self-contained HTML file to
+            email or share. Behind it, Single keeps the source in small files, so every revision is cheap, tested and
+            easy to undo.
+          </p>
+          <div class="cmd mt-8 max-w-md">
+            <span aria-hidden="true">$</span>
+            <code data-copy>npm create single@latest my-report</code>
+          </div>
+          <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm muted">
+            <li>One file, zero network requests</li>
+            <li>Opens offline</li>
+            <li>For Claude Code, Antigravity and Codex</li>
+          </ul>
+        </div>
+        <figure class="card font-mono text-sm">
+          <figcaption class="mb-4 font-sans font-semibold muted">What the agent edits, and what you share</figcaption>
+          <ul class="grid gap-1.5">
+            <li>src/data/budget.ts</li>
+            <li>src/sections/summary.ts</li>
+            <li>src/content/intro.html</li>
+            <li>src/styles.css</li>
+            <li class="muted">… and a test next to each</li>
+          </ul>
+          <p class="my-4 font-semibold text-indigo-700 dark:text-indigo-300">↓ npm run build</p>
+          <p class="flex flex-wrap justify-between gap-2 rounded-lg bg-indigo-50 px-3 py-2 font-semibold text-indigo-950 dark:bg-indigo-950 dark:text-indigo-100">
+            dist/index.html <span class="font-normal">1 file · 0 requests</span>
+          </p>
+        </figure>
+      </section>
+
+      <section id="why" aria-labelledby="why-title" class="band border-y border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/40">
+        <div class="wrap">
+          <p class="eyebrow">The problem</p>
+          <h2 id="why-title">One big HTML file works once. Then every change costs more.</h2>
+          <p class="lede">
+            AI agents made it easy for anyone to ask for a polished page. Project managers, directors and analysts now
+            share status reports, proposals and process maps as a single HTML file. The trouble starts with the second
+            request, because every fix is made in that one big file.
+          </p>
+          <ul class="mt-10 grid gap-6 md:grid-cols-3">
+            <li class="card">
+              <h3>Every fix burns tokens</h3>
+              <p class="mt-2 muted">
+                To change one number, the agent reads, and often rewrites, thousands of lines. You pay for the size of
+                the report, not the size of the change.
+              </p>
+            </li>
+            <li class="card">
+              <h3>Small changes break other things</h3>
+              <p class="mt-2 muted">
+                Text, data, styling and logic are tangled together. A tweak to a chart can quietly break a table three
+                screens away, and nothing checks it.
+              </p>
+            </li>
+            <li class="card">
+              <h3>Nothing carries over</h3>
+              <p class="mt-2 muted">
+                No tests, no history of what changed and why, no parts to reuse. Each new report starts from zero, and
+                each revision is a gamble.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="how" aria-labelledby="how-title" class="wrap band">
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-title">Small files in. One file out.</h2>
+        <p class="lede">
+          Single organises the work the way software teams do, then packs it back into the one file people expect.
+        </p>
+        <ol class="mt-10 grid gap-8 md:grid-cols-3">
+          <li class="flex gap-4">
+            <span class="step" aria-hidden="true">1</span>
+            <div>
+              <h3>Small, focused source files</h3>
+              <p class="mt-2 muted">
+                Content, data, sections and styles each live in a short file of their own. A change to the budget table
+                touches the budget table and nothing else.
+              </p>
+            </div>
+          </li>
+          <li class="flex gap-4">
+            <span class="step" aria-hidden="true">2</span>
+            <div>
+              <h3>One build command</h3>
+              <p class="mt-2 muted">
+                <code>npm run build</code> checks, bundles and minifies everything into <code>dist/index.html</code>.
+              </p>
+            </div>
+          </li>
+          <li class="flex gap-4">
+            <span class="step" aria-hidden="true">3</span>
+            <div>
+              <h3>One file to share</h3>
+              <p class="mt-2 muted">
+                No external fonts, scripts or images. The page opens offline, from an email, a chat or any web host,
+                and makes zero network requests.
+              </p>
+            </div>
+          </li>
+        </ol>
+        <h3 class="mt-16">Fast and complete by default</h3>
+        <dl class="mt-6 grid gap-6 sm:grid-cols-2">
+          <div class="card">
+            <dt class="font-semibold">Critical CSS</dt>
+            <dd class="mt-1 muted">Styles for the first screen sit in the page head, so it paints at once.</dd>
+          </div>
+          <div class="card">
+            <dt class="font-semibold">Images inside the file</dt>
+            <dd class="mt-1 muted">Attached images are compressed and embedded, so nothing goes missing in transit.</dd>
+          </div>
+          <div class="card">
+            <dt class="font-semibold">Only the CSS you use</dt>
+            <dd class="mt-1 muted">Unused styles are dropped at build time, so the file carries no dead weight.</dd>
+          </div>
+          <div class="card">
+            <dt class="font-semibold">A size budget</dt>
+            <dd class="mt-1 muted">
+              The build fails if the code grows past 14 kB gzipped, small enough to arrive in the first network round
+              trip.
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="rules" aria-labelledby="rules-title" class="band bg-slate-900 text-slate-100 dark:bg-slate-900/60">
+        <div class="wrap">
+          <p class="text-sm font-semibold tracking-wider text-indigo-300 uppercase">Agent rules</p>
+          <h2 id="rules-title">Your agent works like a careful engineer.</h2>
+          <p class="mt-4 max-w-2xl text-lg text-slate-300">
+            Every project ships with an <code>AGENTS.md</code> file that tells any AI agent how to work in it. Git
+            hooks enforce the parts a machine can check, so the agent cannot skip them.
+          </p>
+          <ul class="mt-10 grid gap-x-10 gap-y-8 text-slate-300 sm:grid-cols-2 lg:grid-cols-3 [&_h3]:text-white">
+            <li>
+              <h3>Test first</h3>
+              <p class="mt-1">Each change starts with a failing test, then the least code that makes it pass.</p>
+            </li>
+            <li>
+              <h3>One job per file</h3>
+              <p class="mt-1">Data, logic, layout and wiring stay apart, so a fix lands in exactly one place.</p>
+            </li>
+            <li>
+              <h3>Nothing “for later”</h3>
+              <p class="mt-1">No features, options or dependencies that the report does not need today.</p>
+            </li>
+            <li>
+              <h3>80% coverage, in every file</h3>
+              <p class="mt-1">Tests must cover at least 80% of each file, not just the average.</p>
+            </li>
+            <li>
+              <h3>No copy-paste</h3>
+              <p class="mt-1">A duplication check stops the commit when code is repeated.</p>
+            </li>
+            <li>
+              <h3>A tough review</h3>
+              <p class="mt-1">
+                Before each commit, the agent reviews its own change as a hard-to-please senior engineering manager,
+                then fixes what it found.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="start" aria-labelledby="start-title" class="wrap band">
+        <p class="eyebrow">Getting started</p>
+        <h2 id="start-title">You describe it. The agent builds it.</h2>
+        <p class="lede">You don't need to know any of the tooling. You need an AI coding tool and a clear request.</p>
+        <ol class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <li class="card">
+            <span class="step" aria-hidden="true">1</span>
+            <h3 class="mt-4">Start a project</h3>
+            <p class="mt-2 muted">Run the command above, or install the agent skill and let the agent do it.</p>
+          </li>
+          <li class="card">
+            <span class="step" aria-hidden="true">2</span>
+            <h3 class="mt-4">Describe what you need</h3>
+            <p class="mt-2 muted">In plain words: the report, who reads it, the data and the look.</p>
+          </li>
+          <li class="card">
+            <span class="step" aria-hidden="true">3</span>
+            <h3 class="mt-4">Let the agent work</h3>
+            <p class="mt-2 muted">It builds the page from small parts, tests it and reviews its own work.</p>
+          </li>
+          <li class="card">
+            <span class="step" aria-hidden="true">4</span>
+            <h3 class="mt-4">Share one file</h3>
+            <p class="mt-2 muted">
+              Send <code>dist/index.html</code>. For the next revision, just ask for the change.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <section id="templates" aria-labelledby="templates-title" class="band border-y border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/40">
+        <div class="wrap">
+          <p class="eyebrow">Templates</p>
+          <h2 id="templates-title">Pick a template</h2>
+          <p class="lede">
+            All four follow the same rules and build, and bundle everything into one file: no CDN, no network
+            requests. Start with vanilla unless you need a highly interactive tool.
+          </p>
+          <div class="mt-10 overflow-x-auto">
+            <table class="w-full min-w-lg text-left [&_td]:py-3 [&_td]:pr-6 [&_th]:py-3 [&_th]:pr-6">
+              <caption class="mb-3 text-left text-sm muted">Size of each template's built demo page, gzipped.</caption>
+              <thead class="border-b border-slate-300 text-sm dark:border-slate-700">
+                <tr>
+                  <th scope="col" class="font-semibold">Template</th>
+                  <th scope="col" class="font-semibold">Best for</th>
+                  <th scope="col" class="text-right font-semibold">Demo page</th>
+                </tr>
+              </thead>
+              <tbody class="[&_tr]:border-t [&_tr]:border-slate-200 dark:[&_tr]:border-slate-800">
+                <tr>
+                  <th scope="row" class="font-normal"><code>vanilla</code></th>
+                  <td>Reports, documents and dashboards (the default)</td>
+                  <td class="text-right">7 kB</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="font-normal"><code>svelte</code></th>
+                  <td>Interactive tools, smallest framework output</td>
+                  <td class="text-right">24 kB</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="font-normal"><code>vue</code></th>
+                  <td>Interactive tools, for teams that know Vue</td>
+                  <td class="text-right">32 kB</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="font-normal"><code>react</code></th>
+                  <td>Interactive tools, for teams that know React</td>
+                  <td class="text-right">73 kB</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="mt-8 muted">Choose one with <code>--template</code>:</p>
+          <div class="cmd mt-3 max-w-xl">
+            <span aria-hidden="true">$</span>
+            <code data-copy>npm create single@latest my-tool -- --template svelte</code>
+          </div>
+        </div>
+      </section>
+
+      <section id="skill" aria-labelledby="skill-title" class="wrap band">
+        <p class="eyebrow">Agent skill</p>
+        <h2 id="skill-title">Make your agent start every report this way</h2>
+        <p class="lede">
+          Install the <code>single</code> skill for Claude Code, Antigravity and Codex. From then on, when you ask for
+          an HTML report, the agent starts it from the Single template and follows its rules on its own.
+        </p>
+        <div class="cmd mt-8">
+          <span aria-hidden="true">$</span>
+          <code data-copy>curl -fsSL https://raw.githubusercontent.com/MassivDash/single/main/skills/install.sh | bash</code>
+        </div>
+        <p class="mt-4 text-sm muted">
+          Restart your agent afterwards, then just ask: “Make me a one-page HTML report on Q3 delivery for the
+          leadership team.” Prefer to read the script first? It is in the
+          <a class="link" href="https://github.com/MassivDash/single/tree/main/skills">skills folder on GitHub</a>.
+        </p>
+      </section>
+
+      <section id="source" aria-labelledby="source-title" class="band border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/40">
+        <div class="wrap">
+          <p class="eyebrow">Open source</p>
+          <h2 id="source-title">Free to use, MIT licensed</h2>
+          <ul class="mt-10 grid gap-6 md:grid-cols-3">
+            <li class="card">
+              <h3><a class="link" href="https://github.com/MassivDash/single">MassivDash/single</a></h3>
+              <p class="mt-2 muted">The template: build, rules, tests and docs, with a branch per template.</p>
+            </li>
+            <li class="card">
+              <h3><a class="link" href="https://github.com/MassivDash/create-single">MassivDash/create-single</a></h3>
+              <p class="mt-2 muted">The command that starts a new project from any of the templates.</p>
+            </li>
+            <li class="card">
+              <h3><a class="link" href="https://www.npmjs.com/package/create-single">create-single on npm</a></h3>
+              <p class="mt-2 muted">The package behind <code>npm create single@latest</code>.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
     </main>
+
+    <footer class="wrap flex flex-wrap justify-between gap-4 py-8 text-sm muted">
+      <p>
+        Single by <a class="link" href="https://spaceout.pl">spaceout.pl</a> · Released under the
+        <a class="link" href="https://github.com/MassivDash/single/blob/main/LICENSE">MIT License</a>
+      </p>
+      <p>This page is itself one HTML file, built with Single.</p>
+    </footer>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
