@@ -1,0 +1,58 @@
+{
+  "name": "single-landing",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Landing page for Single, the template that keeps report sources in small files and ships one HTML file. Built with Single.",
+  "author": "spaceout.pl",
+  "license": "MIT",
+  "homepage": "https://single.spaceout.pl",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/bundle.ts",
+    "preview": "vite preview --outDir dist",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "vitest run --coverage",
+    "test:watch": "vitest",
+    "coverage": "vitest run --coverage",
+    "check": "npm run typecheck && npm run lint && npm run dupes && npm run test",
+    "check:dist": "node scripts/check-dist.ts",
+    "verify": "npm run check && npm run build && npm run check:dist",
+    "prepare": "simple-git-hooks || true",
+    "dupes": "jscpd"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "npm run check",
+    "pre-push": "npm run verify"
+  },
+  "budget": {
+    "gzipBytes": 14000,
+    "brotliBytes": 12000,
+    "criticalCssBytes": 16000,
+    "imageBytes": 1000000,
+    "maxImageBytes": 300000
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/html-minifier-terser": "^7.0.2",
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
+    "beasties": "^0.5.7",
+    "css-what": "^8.1.0",
+    "happy-dom": "^21.0.4",
+    "html-minifier-terser": "^7.2.0",
+    "jscpd": "^5.4.4",
+    "postcss": "^8.5.35",
+    "simple-git-hooks": "^2.14.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}
