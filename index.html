@@ -86,32 +86,26 @@
     <!-- Inline SVG favicon: no network request. -->
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 2h14l8 8v20H6z' fill='%234f39f6'/%3E%3Cpath d='M20 2v8h8' fill='%23a5b4fc'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 2h14l8 8v20H6z' fill='%23111216'/%3E%3Cpath d='M20 2v8h8' fill='%23d07600'/%3E%3C/svg%3E"
     />
   </head>
-  <body id="top" class="min-h-dvh bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
+  <body id="top" class="min-h-dvh bg-paper font-sans text-ink antialiased">
     <a
       href="#main"
-      class="sr-only rounded-lg bg-white px-4 py-2 font-semibold focus:not-sr-only focus:absolute focus:top-3 focus:left-3 dark:bg-slate-900"
+      class="sr-only rounded-[5px] bg-card px-4 py-2 font-semibold focus:not-sr-only focus:absolute focus:top-3 focus:left-3"
       >Skip to content</a
     >
     <header class="wrap flex items-center justify-between gap-6 py-5">
-      <a href="#top" class="flex items-center gap-2 text-lg font-bold">
+      <a href="#top" class="flex items-center gap-2 font-display text-xl font-bold text-heading">
         <svg class="size-8" viewBox="0 0 96 96" aria-hidden="true">
-          <defs>
-            <linearGradient id="logo-g" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#6366f1" />
-              <stop offset="1" stop-color="#d946ef" />
-            </linearGradient>
-          </defs>
-          <path d="M20 6h38l20 20v64H20z" fill="url(#logo-g)" />
-          <path d="M58 6v20h20" fill="#fff" fill-opacity=".35" />
-          <path d="M44 40h8v34h-8zM38 46l10-6v8z" fill="#fff" />
+          <path d="M20 6h38l20 20v64H20z" class="fill-ink" />
+          <path d="M58 6v20h20" class="fill-accent" />
+          <path d="M44 40h8v34h-8zM38 46l10-6v8z" class="fill-paper" />
         </svg>
         Single
       </a>
       <nav aria-label="Main">
-        <ul class="flex items-center gap-6 text-sm font-medium">
+        <ul class="flex items-center gap-7 text-sm">
           <li class="hidden sm:block"><a class="navlink" href="#why">Why</a></li>
           <li class="hidden sm:block"><a class="navlink" href="#how">How it works</a></li>
           <li class="hidden sm:block"><a class="navlink" href="#templates">Templates</a></li>
@@ -122,12 +116,12 @@
     </header>
 
     <main id="main">
-      <section aria-labelledby="hero-title" class="wrap grid grid-cols-1 items-center gap-12 pt-10 pb-16 sm:pt-16 lg:grid-cols-[1.2fr_1fr]">
+      <section aria-labelledby="hero-title" class="wrap grid grid-cols-1 items-center gap-12 pt-10 pb-20 sm:pt-16 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
         <div>
           <p class="eyebrow">Open-source template · MIT</p>
-          <h1 id="hero-title" class="mt-3 text-4xl font-extrabold tracking-tight text-balance sm:text-6xl">
+          <h1 id="hero-title" class="mt-4 text-[2.25rem] leading-[1.12] sm:text-[3.25rem]">
             Reports as one HTML file,
-            <span class="gradient-text">built from small, tested parts.</span>
+            <span class="text-muted">built from small, tested parts.</span>
           </h1>
           <p class="lede">
             Ask an AI agent for a report, proposal or dashboard and you still get one self-contained HTML file to
@@ -138,29 +132,22 @@
             <span aria-hidden="true">$</span>
             <code data-copy>npm create single@latest my-report</code>
           </div>
-          <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm muted">
+          <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
             <li>One file, zero network requests</li>
             <li>Opens offline</li>
             <li>For Claude Code, Antigravity and Codex</li>
           </ul>
         </div>
-        <figure class="card font-mono text-sm">
-          <figcaption class="mb-4 font-sans font-semibold muted">What the agent edits, and what you share</figcaption>
-          <ul class="grid gap-1.5">
-            <li>src/data/budget.ts</li>
-            <li>src/sections/summary.ts</li>
-            <li>src/content/intro.html</li>
-            <li>src/styles.css</li>
-            <li class="muted">… and a test next to each</li>
-          </ul>
-          <p class="my-4 font-semibold text-indigo-700 dark:text-indigo-300">↓ npm run build</p>
-          <p class="flex flex-wrap justify-between gap-2 rounded-lg bg-indigo-50 px-3 py-2 font-semibold text-indigo-950 dark:bg-indigo-950 dark:text-indigo-100">
-            dist/index.html <span class="font-normal">1 file · 0 requests</span>
-          </p>
-        </figure>
+        <img
+          src="./src/assets/single-cover.webp"
+          alt="Black and white lithograph: an old printing press feeds paper into a hall where thousands of pages fly like birds toward a round moonlit window with a raven, above an orange bar reading Single HTML File."
+          width="720"
+          height="720"
+          class="cover mx-auto w-full max-w-md"
+        />
       </section>
 
-      <section id="why" aria-labelledby="why-title" class="band border-y border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/40">
+      <section id="why" aria-labelledby="why-title" class="band">
         <div class="wrap">
           <p class="eyebrow">The problem</p>
           <h2 id="why-title">One big HTML file works once. Then every change costs more.</h2>
@@ -172,21 +159,21 @@
           <ul class="mt-10 grid gap-6 md:grid-cols-3">
             <li class="card">
               <h3>Every fix burns tokens</h3>
-              <p class="mt-2 muted">
+              <p class="mt-2 text-muted">
                 To change one number, the agent reads, and often rewrites, thousands of lines. You pay for the size of
                 the report, not the size of the change.
               </p>
             </li>
             <li class="card">
               <h3>Small changes break other things</h3>
-              <p class="mt-2 muted">
+              <p class="mt-2 text-muted">
                 Text, data, styling and logic are tangled together. A tweak to a chart can quietly break a table three
                 screens away, and nothing checks it.
               </p>
             </li>
             <li class="card">
               <h3>Nothing carries over</h3>
-              <p class="mt-2 muted">
+              <p class="mt-2 text-muted">
                 No tests, no history of what changed and why, no parts to reuse. Each new report starts from zero, and
                 each revision is a gamble.
               </p>
@@ -201,12 +188,13 @@
         <p class="lede">
           Single organises the work the way software teams do, then packs it back into the one file people expect.
         </p>
-        <ol class="mt-10 grid gap-8 md:grid-cols-3">
+        <div class="mt-12 grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
+        <ol class="grid gap-8">
           <li class="flex gap-4">
             <span class="step" aria-hidden="true">1</span>
             <div>
               <h3>Small, focused source files</h3>
-              <p class="mt-2 muted">
+              <p class="mt-2 text-muted">
                 Content, data, sections and styles each live in a short file of their own. A change to the budget table
                 touches the budget table and nothing else.
               </p>
@@ -216,7 +204,7 @@
             <span class="step" aria-hidden="true">2</span>
             <div>
               <h3>One build command</h3>
-              <p class="mt-2 muted">
+              <p class="mt-2 text-muted">
                 <code>npm run build</code> checks, bundles and minifies everything into <code>dist/index.html</code>.
               </p>
             </div>
@@ -225,37 +213,52 @@
             <span class="step" aria-hidden="true">3</span>
             <div>
               <h3>One file to share</h3>
-              <p class="mt-2 muted">
+              <p class="mt-2 text-muted">
                 No external fonts, scripts or images. The page opens offline, from an email, a chat or any web host,
                 and makes zero network requests.
               </p>
             </div>
           </li>
         </ol>
-        <div class="mt-16 rounded-2xl border border-indigo-200 bg-indigo-50 p-6 sm:p-8 dark:border-indigo-900 dark:bg-indigo-950/40">
-          <h3 class="text-xl">Your spreadsheet, minus what nobody should see</h3>
-          <p class="mt-3 max-w-3xl">
+        <figure class="card font-mono text-sm">
+          <figcaption class="mb-4 font-sans font-semibold text-muted">What the agent edits, and what you share</figcaption>
+          <ul class="grid gap-1.5">
+            <li>src/data/budget.ts</li>
+            <li>src/sections/summary.ts</li>
+            <li>src/content/intro.html</li>
+            <li>src/styles.css</li>
+            <li class="text-muted">… and a test next to each</li>
+          </ul>
+          <p class="my-4 font-semibold text-muted">↓ npm run build</p>
+          <p class="flex flex-wrap justify-between gap-2 rounded-[3px] border-l-4 border-accent bg-night px-3 py-2 font-semibold text-white">
+            dist/index.html <span class="font-normal">1 file · 0 requests</span>
+          </p>
+        </figure>
+        </div>
+        <div class="card mt-20 border-l-4 border-l-accent sm:p-8">
+          <h3 class="font-display text-2xl">Your spreadsheet, minus what nobody should see</h3>
+          <p class="mt-3 max-w-3xl text-lg font-light text-text">
             Anyone can open an HTML file with “view source” and read everything inside it, even data the page never
             shows: hidden columns, other sheets, the rows behind a chart. So Single puts in only what the report shows.
           </p>
           <ul class="mt-6 grid gap-6 md:grid-cols-3">
             <li>
-              <h4 class="font-semibold">Only the columns you name</h4>
-              <p class="mt-1 muted">
+              <h4 class="font-bold text-heading">Only the columns you name</h4>
+              <p class="mt-1 text-muted">
                 Drop an Excel, CSV or JSON file in, list the columns the report needs, and run
                 <code>npm run data</code>. Everything else stays out, and the import lists every column it left out.
               </p>
             </li>
             <li>
-              <h4 class="font-semibold">Every cell checked</h4>
-              <p class="mt-1 muted">
+              <h4 class="font-bold text-heading">Every cell checked</h4>
+              <p class="mt-1 text-muted">
                 Numbers, percentages, dates and statuses are read strictly. A bad or ambiguous cell stops the import
                 with its row and column, instead of a silent guess.
               </p>
             </li>
             <li>
-              <h4 class="font-semibold">The source stays private</h4>
-              <p class="mt-1 muted">
+              <h4 class="font-bold text-heading">The source stays private</h4>
+              <p class="mt-1 text-muted">
                 Your original files are kept out of git, and totals can be summed up before anything reaches the
                 page, so personal details never have to.
               </p>
@@ -266,21 +269,21 @@
         <dl class="mt-6 grid gap-6 sm:grid-cols-2">
           <div class="card">
             <dt class="font-semibold">Critical CSS</dt>
-            <dd class="mt-1 muted">Styles for the first screen sit in the page head, so it paints at once.</dd>
+            <dd class="mt-1 text-muted">Styles for the first screen sit in the page head, so it paints at once.</dd>
           </div>
           <div class="card">
             <dt class="font-semibold">Images inside the file</dt>
-            <dd class="mt-1 muted">Attached images are compressed and embedded, so nothing goes missing in transit.</dd>
+            <dd class="mt-1 text-muted">Attached images are compressed and embedded, so nothing goes missing in transit.</dd>
           </div>
           <div class="card">
             <dt class="font-semibold">Nothing unused ships</dt>
-            <dd class="mt-1 muted">
+            <dd class="mt-1 text-muted">
               Unused styles, code, data columns and images are dropped, so the file carries no dead weight.
             </dd>
           </div>
           <div class="card">
             <dt class="font-semibold">Size targets, never a cap</dt>
-            <dd class="mt-1 muted">
+            <dd class="mt-1 text-muted">
               The code aims for 14 kB gzipped, small enough to arrive in the first network round trip. Going over only
               warns: a report can be as big as its content needs, and above 20 MB the build reminds you that many email
               systems reject attachments that big.
@@ -289,15 +292,15 @@
         </dl>
       </section>
 
-      <section id="rules" aria-labelledby="rules-title" class="band bg-slate-900 text-slate-100 dark:bg-slate-900/60">
+      <section id="rules" aria-labelledby="rules-title" class="bg-night py-16 text-[#e6e6e8] sm:py-24">
         <div class="wrap">
-          <p class="text-sm font-semibold tracking-wider text-indigo-300 uppercase">Agent rules</p>
-          <h2 id="rules-title">Your agent works like a careful engineer.</h2>
-          <p class="mt-4 max-w-2xl text-lg text-slate-300">
+          <p class="eyebrow text-cream">Agent rules</p>
+          <h2 id="rules-title" class="text-white">Your agent works like a careful engineer.</h2>
+          <p class="mt-5 max-w-2xl text-xl leading-relaxed font-light">
             Every project ships with an <code>AGENTS.md</code> file that tells any AI agent how to work in it. Git
             hooks enforce the parts a machine can check, so the agent cannot skip them.
           </p>
-          <ul class="mt-10 grid gap-x-10 gap-y-8 text-slate-300 sm:grid-cols-2 lg:grid-cols-3 [&_h3]:text-white">
+          <ul class="mt-12 grid gap-x-12 gap-y-10 text-white/70 sm:grid-cols-2 lg:grid-cols-3 [&_h3]:text-white">
             <li>
               <h3>Test first</h3>
               <p class="mt-1">Each change starts with a failing test, then the least code that makes it pass.</p>
@@ -326,7 +329,7 @@
               </p>
             </li>
           </ul>
-          <div class="mt-10 rounded-2xl border border-indigo-400/40 bg-indigo-500/10 p-6">
+          <div class="mt-12 rounded-[5px] border border-white/15 p-6 [&_h3]:text-cream">
             <h3>Only the data the report shows</h3>
             <p class="mt-1">
               Personal data stays out unless the report is about it, and figures are summed up where they can be.
@@ -345,29 +348,29 @@
           <li class="card">
             <span class="step" aria-hidden="true">1</span>
             <h3 class="mt-4">Start a project</h3>
-            <p class="mt-2 muted">Run the command above, or install the agent skill and let the agent do it.</p>
+            <p class="mt-2 text-muted">Run the command above, or install the agent skill and let the agent do it.</p>
           </li>
           <li class="card">
             <span class="step" aria-hidden="true">2</span>
             <h3 class="mt-4">Describe what you need</h3>
-            <p class="mt-2 muted">In plain words: the report, who reads it, the data and the look.</p>
+            <p class="mt-2 text-muted">In plain words: the report, who reads it, the data and the look.</p>
           </li>
           <li class="card">
             <span class="step" aria-hidden="true">3</span>
             <h3 class="mt-4">Let the agent work</h3>
-            <p class="mt-2 muted">It builds the page from small parts, tests it and reviews its own work.</p>
+            <p class="mt-2 text-muted">It builds the page from small parts, tests it and reviews its own work.</p>
           </li>
           <li class="card">
             <span class="step" aria-hidden="true">4</span>
             <h3 class="mt-4">Share one file</h3>
-            <p class="mt-2 muted">
+            <p class="mt-2 text-muted">
               Send <code>dist/index.html</code>. For the next revision, just ask for the change.
             </p>
           </li>
         </ol>
       </section>
 
-      <section id="templates" aria-labelledby="templates-title" class="band border-y border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/40">
+      <section id="templates" aria-labelledby="templates-title" class="band">
         <div class="wrap">
           <p class="eyebrow">Templates</p>
           <h2 id="templates-title">Pick a template</h2>
@@ -377,15 +380,15 @@
           </p>
           <div class="mt-10 overflow-x-auto">
             <table class="w-full text-left [&_td]:py-3 [&_td]:pr-6 [&_th]:py-3 [&_th]:pr-6">
-              <caption class="mb-3 text-left text-sm muted">Size of each template's built demo page, gzipped.</caption>
-              <thead class="border-b border-slate-300 text-sm dark:border-slate-700">
+              <caption class="mb-3 text-left text-sm text-muted">Size of each template's built demo page, gzipped.</caption>
+              <thead class="border-b border-line text-[0.8125rem] tracking-[0.14em] text-muted uppercase">
                 <tr>
                   <th scope="col" class="font-semibold">Template</th>
                   <th scope="col" class="font-semibold">Best for</th>
                   <th scope="col" class="text-right font-semibold">Demo page</th>
                 </tr>
               </thead>
-              <tbody class="[&_tr]:border-t [&_tr]:border-slate-200 dark:[&_tr]:border-slate-800">
+              <tbody class="[&_tr]:border-t [&_tr]:border-line">
                 <tr>
                   <th scope="row" class="font-normal"><code>vanilla</code></th>
                   <td>Reports, documents and dashboards (the default)</td>
@@ -409,7 +412,7 @@
               </tbody>
             </table>
           </div>
-          <p class="mt-8 muted">Choose one with <code>--template</code>:</p>
+          <p class="mt-8 text-muted">Choose one with <code>--template</code>:</p>
           <div class="cmd mt-3 max-w-xl">
             <span aria-hidden="true">$</span>
             <code data-copy>npm create single@latest my-tool -- --template svelte</code>
@@ -428,42 +431,42 @@
           <span aria-hidden="true">$</span>
           <code data-copy>curl -fsSL https://raw.githubusercontent.com/MassivDash/single/main/skills/install.sh | bash</code>
         </div>
-        <p class="mt-4 text-sm muted">
+        <p class="mt-4 text-sm text-muted">
           Restart your agent afterwards, then just ask: “Make me a one-page HTML report on Q3 delivery for the
           leadership team.” Prefer to read the script first? It is in the
           <a class="link" href="https://github.com/MassivDash/single/tree/main/skills">skills folder on GitHub</a>.
         </p>
       </section>
 
-      <section id="source" aria-labelledby="source-title" class="band border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/40">
+      <section id="source" aria-labelledby="source-title" class="band">
         <div class="wrap">
           <p class="eyebrow">Open source</p>
           <h2 id="source-title">Free to use, MIT licensed</h2>
           <ul class="mt-10 grid gap-6 md:grid-cols-3">
             <li class="card">
               <h3><a class="link" href="https://github.com/MassivDash/single">MassivDash/single</a></h3>
-              <p class="mt-2 muted">The template: build, rules, tests and docs, with a branch per template.</p>
+              <p class="mt-2 text-muted">The template: build, rules, tests and docs, with a branch per template.</p>
             </li>
             <li class="card">
               <h3><a class="link" href="https://github.com/MassivDash/create-single">MassivDash/create-single</a></h3>
-              <p class="mt-2 muted">The command that starts a new project from any of the templates.</p>
+              <p class="mt-2 text-muted">The command that starts a new project from any of the templates.</p>
             </li>
             <li class="card">
               <h3><a class="link" href="https://www.npmjs.com/package/create-single">create-single on npm</a></h3>
-              <p class="mt-2 muted">The package behind <code>npm create single@latest</code>.</p>
+              <p class="mt-2 text-muted">The package behind <code>npm create single@latest</code>.</p>
             </li>
           </ul>
         </div>
       </section>
     </main>
 
-    <footer class="wrap flex flex-wrap justify-between gap-4 py-8 text-sm muted">
+    <footer class="border-t border-line"><div class="wrap flex flex-wrap justify-between gap-4 py-10 text-sm text-muted">
       <p>
         Single by <a class="link" href="https://spaceout.pl">spaceout.pl</a> · Released under the
         <a class="link" href="https://github.com/MassivDash/single/blob/main/LICENSE">MIT License</a>
       </p>
       <p>This page is itself one HTML file, built with Single.</p>
-    </footer>
+    </div></footer>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

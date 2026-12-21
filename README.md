@@ -4,6 +4,8 @@ The public landing page for [Single](https://github.com/MassivDash/single), live
 
 **Audience:** people who ask AI agents for reports and documents (project managers, directors, analysts) and the developers who support them. The page explains why one big HTML file is a costly way to work, how Single keeps the source in small tested files and still ships one self-contained HTML file, and how to start a project with `npm create single@latest`. It is built with Single itself: `dist/index.html` is the whole site.
 
+The look is the spaceout.pl house style (the `spaceout-ui` agent skill): paper white and ink black, Helvetica headings, light Open Sans text, and colour only from the cover's orange bar. Tokens live in `src/styles.css`.
+
 To publish, run `npm run verify` and upload these to the web root of `single.spaceout.pl`:
 
 - `dist/index.html`: the page.

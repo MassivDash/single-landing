@@ -9,8 +9,8 @@ export interface CopyDeps {
 
 const RESET_MS = 2000;
 const BUTTON =
-  'shrink-0 cursor-pointer rounded-lg bg-slate-700 px-3 py-1.5 font-sans text-xs font-semibold ' +
-  'text-white hover:bg-slate-600';
+  'shrink-0 cursor-pointer rounded-[5px] bg-white/10 px-3 py-1.5 font-sans text-xs font-semibold ' +
+  'text-white hover:bg-white/20';
 
 /**
  * Progressive enhancement: each `[data-copy]` command stays plain, selectable text in index.html

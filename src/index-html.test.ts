@@ -185,6 +185,13 @@ describe('content', () => {
     expect(text(doc.querySelector('body > footer'))).toMatch(/Single by spaceout\.pl.*MIT/);
   });
 
+  it('shows the Single cover illustration in the hero, sized so nothing jumps while loading', () => {
+    const cover = doc.querySelector('section[aria-labelledby="hero-title"] img');
+    expect(cover?.getAttribute('src')).toBe('./src/assets/single-cover.webp');
+    expect(cover?.getAttribute('alt')).toMatch(/lithograph/i);
+    expect(cover?.getAttribute('width')).toBe(cover?.getAttribute('height'));
+  });
+
   it('gives every image an accessible name or hides it from assistive tech', () => {
     const unnamed = all('svg, img').filter(
       (el) =>

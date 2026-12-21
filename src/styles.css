@@ -3,27 +3,58 @@
 @source "../index.html";
 @source "./";
 
-/* Design tokens: extend Tailwind here. */
+/*
+ * spaceout-ui tokens (the spaceout.pl look): paper white, ink black, Helvetica + light Open Sans.
+ * The only color is the accent, the orange bar of Single's cover. Dark values are swapped in once,
+ * below, so the markup needs no dark: variants.
+ */
 @theme {
-  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --color-paper: #fafafa;
+  --color-card: #ffffff;
+  --color-ink: #000000;
+  --color-heading: #27262d;
+  --color-text: #333333;
+  --color-muted: #5c5c63;
+  --color-line: rgb(8 8 11 / 0.15);
+  --color-night: #111216;
+  --color-cream: #e9daac;
+  --color-accent: #d07600;
+  --font-sans: "Open Sans", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "Operator Mono", Consolas, Menlo, Monaco, "Courier New", monospace;
 }
 
-/* Element defaults, so the static markup in index.html stays short. */
 @layer base {
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-paper: #111216;
+      --color-card: #1d2128;
+      --color-ink: #ffffff;
+      --color-heading: #ffffff;
+      --color-text: #e6e6e8;
+      --color-muted: #a9abb3;
+      --color-line: rgb(255 255 255 / 0.15);
+      --color-night: #0b0c0f;
+    }
+  }
+  h1,
   h2 {
-    @apply mt-2 text-3xl font-bold tracking-tight text-balance sm:text-4xl;
+    @apply font-display font-bold text-balance text-heading;
+  }
+  h2 {
+    @apply mt-3 text-[1.75rem] leading-tight sm:text-[2rem];
   }
   h3 {
-    @apply text-lg font-semibold;
+    @apply text-lg leading-snug font-bold text-heading;
   }
   p code,
   li code,
   td code,
   th code {
-    @apply rounded bg-slate-200/70 px-1.5 py-0.5 font-mono text-[0.85em] text-slate-900 dark:bg-slate-800 dark:text-slate-100;
+    @apply rounded-[3px] bg-ink/6 px-1.5 py-0.5 font-mono text-[0.85em];
   }
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-indigo-500;
+    @apply outline-2 outline-offset-2 outline-ink;
   }
   @media (prefers-reduced-motion: no-preference) {
     html {
@@ -34,44 +65,53 @@
 
 /* Repeated static markup in index.html (can't use a TS constant there): one named utility each. */
 @utility wrap {
-  @apply mx-auto w-full max-w-5xl px-6;
+  @apply mx-auto w-full max-w-[1150px] px-6;
 }
 @utility band {
-  @apply py-16 sm:py-24;
+  @apply border-t border-line py-16 sm:py-24;
 }
+/* Uppercase label with a short accent rule: the cover's bar, in miniature. */
 @utility eyebrow {
-  @apply text-sm font-semibold tracking-wider text-indigo-700 uppercase dark:text-indigo-300;
+  @apply flex items-center gap-3 text-[0.8125rem] font-semibold tracking-[0.14em] text-muted uppercase;
+  &::before {
+    content: "";
+    @apply h-[3px] w-6 bg-accent;
+  }
 }
 @utility lede {
-  @apply mt-4 max-w-2xl text-lg text-slate-600 dark:text-slate-300;
+  @apply mt-5 max-w-2xl text-xl leading-relaxed font-light text-text;
 }
-@utility muted {
-  @apply text-slate-600 dark:text-slate-400;
-}
+/* Plain box-shadow: Tailwind's shadow utilities would add their custom properties to the page. */
 @utility card {
-  @apply rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900;
+  @apply rounded-[5px] border border-transparent bg-card p-6 dark:border-line;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.04),
+    0 12px 32px -16px rgb(0 0 0 / 0.18);
+}
+@utility cover {
+  box-shadow:
+    0 30px 60px -10px rgb(0 0 0 / 0.22),
+    0 18px 36px -18px rgb(0 0 0 / 0.25);
+  @media (width < 33.75rem) {
+    box-shadow: none;
+    @apply rounded-t-[5px];
+  }
 }
 @utility cmd {
-  @apply flex items-center gap-3 rounded-xl bg-slate-900 py-2 pr-2 pl-4 font-mono text-sm text-slate-100 border border-slate-700;
+  @apply flex items-center gap-3 rounded-[10px] bg-night py-2 pr-2 pl-4 font-mono text-sm text-white;
   & > span {
-    @apply text-slate-400 select-none;
+    @apply text-white/45 select-none;
   }
   & > code {
     @apply flex-1 overflow-x-auto py-1.5 whitespace-nowrap;
   }
 }
 @utility navlink {
-  @apply hover:text-indigo-700 dark:hover:text-indigo-300;
+  @apply text-muted transition-colors hover:text-ink;
 }
 @utility link {
-  @apply font-medium text-indigo-700 underline-offset-4 hover:underline dark:text-indigo-300;
-}
-/* Plain CSS: Tailwind's gradient utilities would add a dozen custom properties to every page. */
-@utility gradient-text {
-  background: linear-gradient(135deg, #4f46e5, #c026d3);
-  background-clip: text;
-  color: transparent;
+  @apply font-semibold text-heading underline underline-offset-4 hover:no-underline;
 }
 @utility step {
-  @apply grid size-8 shrink-0 place-items-center rounded-full bg-indigo-600 text-sm font-bold text-white;
+  @apply grid size-8 shrink-0 place-items-center rounded-full bg-ink text-sm font-bold text-paper;
 }
